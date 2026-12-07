@@ -1,0 +1,2 @@
+FROM opensearchproject/opensearch:2.12.0
+RUN opensearch-plugin install --batch analysis-icu analysis-phonetic
