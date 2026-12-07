@@ -8,3 +8,4 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 RUN echo "memory_limit=2G" > /usr/local/etc/php/conf.d/magento.ini
 WORKDIR /var/www/html
+# test change for CI/CD
