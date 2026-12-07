@@ -9,6 +9,7 @@ services:
     depends_on:
       - php
   php:
+    image: ghcr.io/arsalan-497/magento-php:latest
     build: ./php
     volumes:
       - ./src:/var/www/html
