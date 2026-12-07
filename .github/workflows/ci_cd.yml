@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+name: CI/CD Pipeline WorkFlow
 
 # STEP 1: SOURCE (trigger)
 on:
@@ -22,11 +22,11 @@ jobs:
 
     steps:
       # STEP 2: CHECKOUT
-      - name: Checkout code
+      - name: Checkout code step 1
         uses: actions/checkout@v4
 
       # STEP 3: BUILD
-      - name: Build Docker image
+      - name: Build Docker image step 2
         run: |
           docker build \
             -t "$IMAGE_NAME:${{ github.sha }}" \
@@ -34,13 +34,13 @@ jobs:
             ./php
 
       # STEP 4: TEST
-      - name: Validate docker-compose file
+      - name: Validate docker-compose file step 3
         env:
           DB_ROOT_PASSWORD: ci-root-password
           DB_PASSWORD: ci-password
         run: docker compose config --quiet
 
-      - name: Check PHP syntax of custom code
+      - name: Check PHP syntax of custom code step 4
         run: |
           if [ -d src/app/code ]; then
             find src/app/code -name "*.php" -print0 | xargs -0 -r -n1 php -l
@@ -49,20 +49,20 @@ jobs:
           fi
 
       # STEP 5: PACKAGE / PUBLISH
-      - name: Login to GitHub Container Registry
+      - name: Login to GitHub Container Registry step 5
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Push image to GitHub Container Registry
+      - name: Push image to GitHub Container Registry step 6
         run: |
           docker push "$IMAGE_NAME:${{ github.sha }}"
           docker push "$IMAGE_NAME:latest"
 
       # STEP 6: DEPLOY
-      - name: Deploy to server
+      - name: Deploy to server step 7
         if: ${{ env.SERVER_HOST != '' && env.SERVER_USER != '' && env.SERVER_SSH_KEY != '' }}
         uses: appleboy/ssh-action@v1.0.3
         with:
