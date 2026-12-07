@@ -44,7 +44,6 @@ jobs:
 
       # STEP 6: DEPLOY
       - name: Deploy to server
-        if: false   # remove this line once the 3 server secrets are added
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SERVER_HOST }}
