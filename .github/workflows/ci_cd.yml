@@ -39,7 +39,7 @@ jobs:
 
       - name: Push image to Docker Hub
         run: |
-          docker push "$IMAGE_NAME:${{ github.sha }}"
+          docker push "$IMAGE_NAME:${{ github.run_number }}"
           docker push "$IMAGE_NAME:latest"
 
       # STEP 6: DEPLOY
