@@ -20,7 +20,7 @@ jobs:
       - name: Build Docker image
         run: |
           docker build \
-            -t "$IMAGE_NAME:${{ github.sha }}" \
+            -t "$IMAGE_NAME:${{ github.run_number }}" \
             -t "$IMAGE_NAME:latest" \
             ./php
 
